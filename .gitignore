@@ -18,3 +18,7 @@ gitconfig.local
 **/file-history/
 **/shell-snapshots/
 **/session-env/
+
+# Python 바이트코드 — 테스트 실행 부산물
+__pycache__/
+*.pyc
