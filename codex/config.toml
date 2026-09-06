@@ -1,5 +1,5 @@
-model = "gpt-5.6-sol"
-model_reasoning_effort = "high"
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
 personality = "pragmatic"
 service_tier = "priority"
 
@@ -32,9 +32,26 @@ ambient-suggestions-enabled = true
 followUpQueueMode = "queue"
 realtimeVoiceScreenContextEnabled = true
 appearanceTheme = "system"
+dock-icon-preference = "app-default"
+appearanceDiffMarkerStyle = "color"
 
 [desktop.open-in-target-preferences]
 global = "zed"
+
+[desktop.appearanceLightChromeTheme]
+accent = "#339cff"
+accentSource = "custom"
+contrast = 45
+ink = "#1a1c1f"
+opaqueWindows = false
+surface = "#ffffff"
+
+[desktop.appearanceLightChromeTheme.fonts]
+
+[desktop.appearanceLightChromeTheme.semanticColors]
+diffAdded = "#00a240"
+diffRemoved = "#ba2623"
+skill = "#924ff7"
 
 # --- MCP servers (직접 추가한 것만) ---
 
