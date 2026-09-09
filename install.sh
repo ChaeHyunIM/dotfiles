@@ -49,13 +49,6 @@ echo "==> Codex"
 link codex/config.toml    .codex/config.toml
 link codex/AGENTS.md      .codex/AGENTS.md
 
-# 스킬은 링크하지 않는다. 저장소에는 원문과 디렉터리 구조만 두고, 각 런타임에
-# 어떻게 얹을지는 그 런타임의 에이전트에게 맡긴다 — 런타임마다 스킬을 찾는
-# 경로와 규칙이 다르고 계속 바뀌기 때문이다. 자세한 건 README 의 「스킬」 절.
-echo "==> 스킬 정본 (런타임 중립)"
-link agents/skills            .agents/skills
-link agents/.skill-lock.json  .agents/.skill-lock.json
-
 # ~/.claude 에는 세션 기록·로그 같은 런타임 파일이 함께 살기 때문에
 # 디렉터리째 링크하지 않고 관리 대상만 개별로 건다.
 echo "==> Claude Code"
@@ -85,5 +78,5 @@ echo "남은 수동 작업:"
 echo "  - nvm 설치 후  nvm install 26"
 echo "  - pnpm 설치    curl -fsSL https://get.pnpm.io/install.sh | sh -"
 echo "  - claude / codex 로그인"
-echo "  - 스킬 얹기   각 런타임에서 에이전트에게 ~/dotfiles/{agents,claude,codex}/skills 를"
-echo "                이 런타임 규칙대로 설치해 달라고 시킬 것 (README 「스킬」 절)"
+echo "  - 스킬       별도 저장소다. git clone https://github.com/ChaeHyunIM/skills.git ~/skills"
+echo "               후 ~/skills/install.sh (README 「스킬」 절)"

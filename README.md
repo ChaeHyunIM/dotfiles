@@ -4,11 +4,10 @@ Claude Code · Codex · zsh 설정을 한곳에 모은 저장소. 파일은 여�
 원래 자리로 심링크를 건다. 설정을 고치면 `git status` 에 잡히고, `git pull` 로 다른 머신에
 간다.
 
-스킬만 예외다. `install.sh` 는 스킬을 건드리지 않는다 — 원문과 디렉터리 구조만 저장소에 두고,
-설치는 그 런타임의 에이전트에게 시킨다. 「스킬」 절을 볼 것.
+스킬은 여기 없다. [skills](https://github.com/ChaeHyunIM/skills) 저장소로 떨어져 나갔다.
+「스킬」 절을 볼 것.
 
 - 에이전트 설정 — Claude Code(지침·모델·플러그인·hook), Codex(모델·MCP·플러그인)
-- 스킬 — 정본 24개는 런타임 중립, Claude 전용 3개와 Codex 전용 2개가 따로
 - 셸 — zsh(zinit · p10k · nvm · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
 
@@ -22,16 +21,13 @@ git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
 ## 구조
 
 ```
-agents/skills/        스킬 정본 24개 — 런타임 중립. → ~/.agents/skills
 claude/
   CLAUDE.md           전역 지침
   settings.json       모델 · 플러그인 · hook · 언어
   commands/           /commit
   hooks/              EnterWorktree 후 .env 링크
   output-styles/      korean-output
-  skills/             Claude 전용 3개 (Workflow · Agent · Artifact 의존)
 codex/                config.toml, AGENTS.md
-  skills/             Codex 전용 2개
 shell/                zshrc, zprofile, gitconfig
 config/
   ghostty/config      터미널 설정 — macOS 는 ~/Library/Application Support/ 아래를 읽는다
@@ -45,32 +41,23 @@ config/
 몇 번을 돌려도 결과가 같다. 목적지에 심링크가 아닌 실파일이 있으면 지우지 않고
 `~/.dotfiles-backup/<타임스탬프>/` 로 옮긴 뒤 링크한다.
 
-스킬은 대상이 아니다. `~/.agents/skills` 만 걸어 두고, 런타임별 설치는 안 한다.
+스킬은 대상이 아니다. 그쪽은 skills 저장소의 `install.sh` 가 건다.
 
 `~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
 
 ## 스킬
 
-저장소가 갖는 건 **스킬 원문과 디렉터리 구조뿐이다.** 어느 경로에 어떤 이름으로 얹어야
-그 런타임이 스킬을 인식하는지는 런타임마다 다르고, 버전이 오르면 또 바뀐다. 그 규칙을
-설치 스크립트에 박아 두면 저장소가 런타임 변경을 계속 쫓아다녀야 한다.
+**이 저장소에 없다.** 스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 로
+떼어냈다. 설정과 스킬은 고치는 주기가 다르고, 읽는 주체도 다르다 — 설정은 머신이,
+스킬은 에이전트가 읽는다.
 
-그래서 설치는 사람이 아니라 **그 런타임의 에이전트**가 한다. 새 머신에서 Claude Code 든
-Codex 든 켜고 이렇게 시키면 된다.
-
-```
-~/dotfiles/agents/skills 가 런타임 중립 스킬 정본이고,
-~/dotfiles/claude/skills 와 ~/dotfiles/codex/skills 는 각 런타임 전용이다.
-지금 런타임이 스킬을 읽는 방식대로 이것들을 설치해줘.
+```bash
+git clone https://github.com/ChaeHyunIM/skills.git ~/skills
+~/skills/install.sh
 ```
 
-에이전트가 자기 규칙을 알고 있으니 심링크를 걸든 복사하든 알아서 맞춘다.
-
-**정본과 런타임 전용을 나누는 기준** — Workflow · Agent · Artifact 처럼 그 런타임에만
-있는 기능에 기대면 전용이다. 옮겨봐야 다른 데서 안 돈다. 그 외에는 전부
-`agents/skills/` 정본으로 두고 여러 런타임이 같이 쓴다.
-`~/.agents/skills` 는 `install.sh` 가 저장소로 걸어 주므로, 정본을 고치면 곧바로
-`git status` 에 잡힌다.
+두 저장소는 서브모듈로 묶지 않는다. 새 머신에서는 둘 다 클론하고 각자의 `install.sh` 를
+돌린다. 나머지 설치 규칙은 그쪽 README 를 볼 것.
 
 ## 아키텍처
 
@@ -97,6 +84,6 @@ Codex `[projects.*]` 와 앱이 심는 마켓플레이스 `openai-bundled`·`ope
 | pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 스킬 | 런타임 에이전트에게 시킨다 — 「스킬」 절 |
+| 스킬 | `git clone .../skills.git ~/skills && ~/skills/install.sh` |
 
 Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.
