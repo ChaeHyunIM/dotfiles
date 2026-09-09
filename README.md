@@ -4,10 +4,10 @@ Claude Code · Codex · zsh 설정을 한곳에 모은 저장소. 파일은 여�
 원래 자리로 심링크를 건다. 설정을 고치면 `git status` 에 잡히고, `git pull` 로 다른 머신에
 간다.
 
-스킬은 여기 없다. [skills](https://github.com/ChaeHyunIM/skills) 저장소로 떨어져 나갔다.
-「스킬」 절을 볼 것.
+스킬과 에이전트 지침 문서는 여기 없다. [skills](https://github.com/ChaeHyunIM/skills) 저장소로
+떨어져 나갔다. 「스킬·지침」 절을 볼 것.
 
-- 에이전트 설정 — Claude Code(지침·모델·플러그인·hook), Codex(모델·MCP·플러그인)
+- 에이전트 설정 — Claude Code(모델·플러그인·hook·권한), Codex(모델·MCP·플러그인·데스크톱)
 - 셸 — zsh(zinit · p10k · nvm · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
 
@@ -22,12 +22,10 @@ git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
 
 ```
 claude/
-  CLAUDE.md           전역 지침
-  settings.json       모델 · 플러그인 · hook · 언어
+  settings.json       모델 · 플러그인 · hook · 권한 · 언어
   commands/           /commit
   hooks/              EnterWorktree 후 .env 링크
-  output-styles/      korean-output
-codex/                config.toml, AGENTS.md
+codex/config.toml     모델 · MCP · 플러그인 · 데스크톱 외형
 shell/                zshrc, zprofile, gitconfig
 config/
   ghostty/config      터미널 설정 — macOS 는 ~/Library/Application Support/ 아래를 읽는다
@@ -41,24 +39,24 @@ config/
 몇 번을 돌려도 결과가 같다. 목적지에 심링크가 아닌 실파일이 있으면 지우지 않고
 `~/.dotfiles-backup/<타임스탬프>/` 로 옮긴 뒤 링크한다.
 
-스킬은 대상이 아니다. 그쪽은 저장소가 따로 있고 설치 스크립트를 두지 않는다.
+스킬과 지침 문서는 대상이 아니다. 그쪽은 저장소가 따로 있고 설치 스크립트를 두지 않는다.
 
 `~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
 
-## 스킬
+## 스킬·지침
 
-**이 저장소에 없다.** 스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 로
-떼어냈다. 설정과 스킬은 고치는 주기가 다르고, 읽는 주체도 다르다 — 설정은 머신이,
-스킬은 에이전트가 읽는다.
+**이 저장소에 없다.** [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 로 떼어냈다.
+스킬뿐 아니라 `CLAUDE.md` · `AGENTS.md` · `korean-output` output-style 도 그쪽이다.
+
+가르는 기준은 **읽는 주체**다. 에이전트가 읽고 그대로 행동하는 글은 skills 로 가고,
+런타임이 파싱해 기능을 켜고 끄는 값은 여기 남는다. 플러그인 목록·MCP 서버·테마·권한은
+이 머신을 내 것으로 만드는 설정이지 에이전트에게 하는 말이 아니다.
 
 ```bash
 git clone https://github.com/ChaeHyunIM/skills.git ~/skills
 ```
 
-스킬 쪽에는 설치 스크립트가 없다. 정본의 홈 링크 두 줄만 손으로 걸고, 런타임별 설치는
-그 런타임의 에이전트에게 시킨다. 명령은 그쪽 README 「설치」 절.
-
-두 저장소는 서브모듈로 묶지 않는다.
+링크는 그쪽 README 「설치」 절에 명령으로 적혀 있다. 두 저장소는 서브모듈로 묶지 않는다.
 
 ## 아키텍처
 
@@ -85,6 +83,6 @@ Codex `[projects.*]` 와 앱이 심는 마켓플레이스 `openai-bundled`·`ope
 | pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 스킬 | `git clone .../skills.git ~/skills` 후 그쪽 README 「설치」 절 |
+| 스킬·지침 | `git clone .../skills.git ~/skills` 후 그쪽 README 「설치」 절 |
 
 Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.
