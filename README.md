@@ -41,7 +41,7 @@ config/
 몇 번을 돌려도 결과가 같다. 목적지에 심링크가 아닌 실파일이 있으면 지우지 않고
 `~/.dotfiles-backup/<타임스탬프>/` 로 옮긴 뒤 링크한다.
 
-스킬은 대상이 아니다. 그쪽은 skills 저장소의 `install.sh` 가 건다.
+스킬은 대상이 아니다. 그쪽은 저장소가 따로 있고 설치 스크립트를 두지 않는다.
 
 `~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
 
@@ -53,11 +53,12 @@ config/
 
 ```bash
 git clone https://github.com/ChaeHyunIM/skills.git ~/skills
-~/skills/install.sh
 ```
 
-두 저장소는 서브모듈로 묶지 않는다. 새 머신에서는 둘 다 클론하고 각자의 `install.sh` 를
-돌린다. 나머지 설치 규칙은 그쪽 README 를 볼 것.
+스킬 쪽에는 설치 스크립트가 없다. 정본의 홈 링크 두 줄만 손으로 걸고, 런타임별 설치는
+그 런타임의 에이전트에게 시킨다. 명령은 그쪽 README 「설치」 절.
+
+두 저장소는 서브모듈로 묶지 않는다.
 
 ## 아키텍처
 
@@ -84,6 +85,6 @@ Codex `[projects.*]` 와 앱이 심는 마켓플레이스 `openai-bundled`·`ope
 | pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 스킬 | `git clone .../skills.git ~/skills && ~/skills/install.sh` |
+| 스킬 | `git clone .../skills.git ~/skills` 후 그쪽 README 「설치」 절 |
 
 Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.
