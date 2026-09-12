@@ -1,13 +1,13 @@
 # dotfiles
 
-Claude Code · Codex · zsh 설정을 한곳에 모은 저장소. 파일은 여기 살고, `install.sh` 가 홈의
-원래 자리로 심링크를 건다. 설정을 고치면 `git status` 에 잡히고, `git pull` 로 다른 머신에
-간다.
+Claude Code 보조 파일과 zsh 설정을 한곳에 모은 저장소. 파일은 여기 살고, `install.sh` 가
+홈의 원래 자리로 심링크를 건다. 모델·플러그인·MCP·화면 설정처럼 기기마다 달라지는 개인
+설정은 저장소에 넣지 않는다.
 
 스킬과 에이전트 지침 문서는 여기 없다. [skills](https://github.com/ChaeHyunIM/skills) 저장소로
 떨어져 나갔다. 「스킬·지침」 절을 볼 것.
 
-- 에이전트 설정 — Claude Code(모델·플러그인·hook·권한), Codex(모델·MCP·플러그인·데스크톱)
+- 에이전트 도구 — Claude Code 명령·hook
 - 셸 — zsh(zinit · p10k · nvm · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
 
@@ -22,10 +22,8 @@ git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
 
 ```
 claude/
-  settings.json       모델 · 플러그인 · hook · 권한 · 언어
   commands/           /commit
   hooks/              EnterWorktree 후 .env 링크
-codex/config.toml     모델 · MCP · 플러그인 · 데스크톱 외형
 shell/                zshrc, zprofile, gitconfig
 config/
   ghostty/config      터미널 설정 — macOS 는 ~/Library/Application Support/ 아래를 읽는다
@@ -43,14 +41,16 @@ config/
 
 `~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
 
+`~/.claude/settings.json` 과 `~/.codex/config.toml` 은 건드리지 않는다. 두 파일은 각 기기에서
+직접 관리한다.
+
 ## 스킬·지침
 
 **이 저장소에 없다.** [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 로 떼어냈다.
 스킬뿐 아니라 `CLAUDE.md` · `AGENTS.md` · `korean-output` output-style 도 그쪽이다.
 
-가르는 기준은 **읽는 주체**다. 에이전트가 읽고 그대로 행동하는 글은 skills 로 가고,
-런타임이 파싱해 기능을 켜고 끄는 값은 여기 남는다. 플러그인 목록·MCP 서버·테마·권한은
-이 머신을 내 것으로 만드는 설정이지 에이전트에게 하는 말이 아니다.
+가르는 기준은 **읽는 주체**다. 에이전트가 읽고 그대로 행동하는 글은 skills 로 간다.
+런타임이 파싱해 기능을 켜고 끄는 값은 각 기기에서 직접 관리한다.
 
 ```bash
 git clone https://github.com/ChaeHyunIM/skills.git ~/skills
@@ -60,17 +60,20 @@ git clone https://github.com/ChaeHyunIM/skills.git ~/skills
 
 ## 아키텍처
 
-**`~/.claude` 는 통째로 링크하지 않는다.** 세션 기록·로그·크리덴셜이 설정과 같은 디렉터리에
-산다. 관리 대상만 파일 단위로 건다.
+**`~/.claude` 는 통째로 링크하지 않는다.** 세션 기록·로그·크리덴셜이 같은 디렉터리에
+산다. 명령·hook 같은 관리 대상만 파일 단위로 건다.
+
+**런타임 개인 설정은 저장소 밖에 둔다.** `~/.claude/settings.json` 과
+`~/.codex/config.toml` 에는 모델·플러그인·MCP·화면 설정과 앱이 쓰는 머신 상태가 함께
+들어간다. 두 파일은 기기마다 직접 설정한다.
 
 **git 신원은 저장소 밖에 둔다.** `shell/gitconfig` 가 `[include]` 로 `~/.gitconfig.local` 을
 부른다. 기본값은 개인 계정, 회사 저장소는 저장소별로 덮어쓴다.
 
 **안 넣는 것** — `history.jsonl` · `sessions/` · `projects/` · `daemon.log`(런타임 기록),
-`.credentials.json` · `auth.json`(인증), `settings.local.json`(머신별),
-`keybindings.json`(기본값 덤프 — 두면 이후 기본값 변경이 안 따라온다),
-Codex `[projects.*]` 와 앱이 심는 마켓플레이스 `openai-bundled`·`openai-primary-runtime`
-(후자는 머신별 캐시 절대경로다).
+`.credentials.json` · `auth.json`(인증), `settings.local.json` · Claude `settings.json` ·
+Codex `config.toml`(머신별), `keybindings.json`(기본값 덤프 — 두면 이후 기본값 변경이
+안 따라온다).
 
 ## 환경 설정
 
@@ -82,6 +85,7 @@ Codex `[projects.*]` 와 앱이 심는 마켓플레이스 `openai-bundled`·`ope
 | Node | `nvm install 26` |
 | pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
+| 개인 설정 | 각 기기에서 Claude · Codex 모델, 플러그인, MCP 설정 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
 | 스킬·지침 | `git clone .../skills.git ~/skills` 후 그쪽 README 「설치」 절 |
 

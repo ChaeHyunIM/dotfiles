@@ -6,6 +6,8 @@
 .env.*
 
 # 머신별 상태
+claude/settings.json
+codex/config.toml
 **/settings.local.json
 gitconfig.local
 *.log

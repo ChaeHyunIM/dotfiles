@@ -45,25 +45,13 @@ GITLOCAL
   echo "  ~/.gitconfig.local 을 만들었다 — name/email 을 채울 것"
 fi
 
-echo "==> Codex"
-link codex/config.toml    .codex/config.toml
-
 # ~/.claude 에는 세션 기록·로그 같은 런타임 파일이 함께 살기 때문에
 # 디렉터리째 링크하지 않고 관리 대상만 개별로 건다.
 echo "==> Claude Code"
-link claude/settings.json .claude/settings.json
 link claude/commands      .claude/commands
 link claude/hooks         .claude/hooks
 
 chmod +x "$DOTFILES/claude/hooks"/*.sh 2>/dev/null || true
-chmod +x "$DOTFILES/tools"/*.sh 2>/dev/null || true
-
-# .gitattributes 가 가리키는 clean 필터. .git/config 는 추적되지 않으므로
-# 클론할 때마다 다시 등록해야 한다.
-if git -C "$DOTFILES" rev-parse --git-dir >/dev/null 2>&1; then
-  git -C "$DOTFILES" config filter.codex-state.clean "$DOTFILES/tools/codex-clean.sh"
-  echo "  codex-state clean 필터 등록"
-fi
 
 echo
 echo "링크 $linked 개 생성"
@@ -75,5 +63,6 @@ echo "남은 수동 작업:"
 echo "  - nvm 설치 후  nvm install 26"
 echo "  - pnpm 설치    curl -fsSL https://get.pnpm.io/install.sh | sh -"
 echo "  - claude / codex 로그인"
+echo "  - 개인 설정    각 기기에서 Claude · Codex 모델, 플러그인, MCP 를 설정할 것"
 echo "  - 스킬·지침  별도 저장소다. git clone https://github.com/ChaeHyunIM/skills.git ~/skills"
 echo "               CLAUDE.md · AGENTS.md · output-style 도 그쪽이다 — 그쪽 README"
