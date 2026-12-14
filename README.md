@@ -8,7 +8,7 @@ Claude Code 보조 파일과 zsh 설정을 한곳에 모은 저장소. 파일은
 떨어져 나갔다. 「스킬·지침」 절을 볼 것.
 
 - 에이전트 도구 — Claude Code 명령·hook
-- 셸 — zsh(zinit · p10k · nvm · fzf · zoxide), git, ghostty
+- 셸 — zsh(zinit · p10k · mise · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
 
 ## 빠른 시작
@@ -81,8 +81,8 @@ Codex `config.toml`(머신별), `keybindings.json`(기본값 덤프 — 두면 �
 
 | 항목 | 명령 |
 |---|---|
-| nvm | `curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh \| bash` |
-| Node | `nvm install 26` |
+| mise | `brew install mise` |
+| Node | `mise use -g node@24` 후 `mise settings add idiomatic_version_file_enable_tools node`(`.nvmrc` 읽기) |
 | pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | 개인 설정 | 각 기기에서 Claude · Codex 모델, 플러그인, MCP 설정 |
