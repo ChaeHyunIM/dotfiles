@@ -60,7 +60,7 @@ if (( backed_up > 0 )); then
 fi
 echo
 echo "남은 수동 작업:"
-echo "  - nvm 설치 후  nvm install 26"
+echo "  - mise 설치 후  mise use -g node@24"
 echo "  - pnpm 설치    curl -fsSL https://get.pnpm.io/install.sh | sh -"
 echo "  - claude / codex 로그인"
 echo "  - 개인 설정    각 기기에서 Claude · Codex 모델, 플러그인, MCP 를 설정할 것"
