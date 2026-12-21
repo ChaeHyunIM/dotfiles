@@ -7,28 +7,13 @@ In Workflow scripts, pick `model` per stage. Leave `effort` at the session defau
 - The single stage that merges everything: the session model or `fable`.
 - One model and effort for every agent in a fan-out. Note each phase's choice in `meta.phases[].model`.
 
-## Creating a new skill — home is `skills/` in the skills repo
+## Skills repo
 
-The skills repo is `ChaeHyunIM/skills`, cloned at `~/Desktop/skills`. It holds **only skills the user wrote**. A new skill goes in the runtime-neutral `skills/<name>/`. This holds even when `/skill-creator` is invoked — if the skill-creator skill says to write directly into `~/.claude/skills/` or `~/.agents/skills/`, this rule wins.
+The user's own skills live in `ChaeHyunIM/skills`, cloned at `~/Desktop/skills`. Create or edit them there and follow that repo's `AGENTS.md` — even when `/skill-creator` says to write into `~/.claude/skills/` or `~/.agents/skills/`.
 
-```bash
-mkdir -p ~/Desktop/skills/skills/<name>
-```
+Skills under `~/.agents/skills/` and `~/.claude/skills/` are `npx skills` copies, including the user's own: never edit them. Once a new skill is pushed, install it with `npx skills add ChaeHyunIM/skills -g --skill <name>`. Never run `npx skills update --discover` without skill names: it installs every new skill from every tracked source, including external repos where only some skills were chosen.
 
-Add a row for the new skill to the skill table in the repo's `README.md`. Once it is pushed, install it with `npx skills add ChaeHyunIM/skills -g --skill <name>`. Never run `npx skills update --discover` without skill names: it installs every new skill from every tracked source, including external repos where only some skills were chosen.
-
-Skills under `~/.agents/skills/` and `~/.claude/skills/` are `npx skills` copies, including the user's own: never edit them, edit the repo — the next update overwrites the copies. When the user adds someone else's skill, record its source and chosen skill names in the repo's `external/README.md`. A skill in this repo that reads an external one points at `~/.agents/skills/<name>/SKILL.md`, not a relative path. Skills in this repo that read each other use sibling relative paths (`../agent-loop/CONTRACT.md`); a shared folder that others read needs its own `SKILL.md`, or `npx skills` will not install it.
-
-### Exception — Claude-specific skills go in `claude/skills/`
-
-If a skill depends on **functionality that only exists in Claude Code**, create it under `~/Desktop/skills/claude/skills/<name>/`. `npx skills` does not look there; install it with `npx skills add https://github.com/ChaeHyunIM/skills/tree/main/claude/skills/<name> -g -a claude-code --copy` and add that line to the README's install section. Without `--copy` it lands in `~/.agents/skills`, where Codex reads it. Do not add a `.claude-plugin` manifest: `npx skills` reads it for every agent. The single test is: «would this skill still work in another runtime?» Any one of the following makes it Claude-specific:
-
-- The skill drives Workflow tool scripts, Agent subagents, or Artifacts
-- It relies on nested-session tricks such as `claude -p` or `--output-format stream-json`
-- It calls a Claude Code built-in slash command like `/code-review`
-- It assumes Claude Code hooks, plugins, or `.claude/settings.json`
-
-Two pitfalls when reading this layout:
+Two pitfalls when reading installed skills:
 
 - **`agents/openai.yaml` says nothing about Claude.** It is the portable-skill manifest other runtimes read (`interface`, `policy.allow_implicit_invocation`). Claude Code reads only `disable-model-invocation` in the SKILL.md frontmatter, so one folder can carry different policies per runtime. Never conclude "this is blocked in Claude" from that file.
 - **Same name ≠ same skill.** A skill in `~/.agents/skills/` can share its name with an unrelated one elsewhere. Open both before calling one an outdated copy.
