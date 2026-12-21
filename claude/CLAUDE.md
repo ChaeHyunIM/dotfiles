@@ -1,10 +1,11 @@
 @../agents/AGENTS.md
 
-## Orchestration
+## Workflow model
 
-Before writing or editing a Workflow script, and before spawning multiple subagents with the Agent tool, always invoke the `workflow-tiering` skill first. Assign `model` and `effort` per `agent()` call as two independent axes — never let the session model cascade to every stage.
-
-`/code-review` is no exception when it generates a local workflow. Invoke `workflow-tiering` before creating the script and apply the five-stage assignment (Scope · Find · Verify · Sweep · Synthesize) from that skill's `/code-review` section. A level passed by the user (high · xhigh · max) is a **ceiling**, not a flat value for every stage.
+In Workflow scripts, pick `model` per stage. Leave `effort` at the session default except `low` for mechanical stages.
+- Fan-out with explicit criteria (per-item research, compare, verify): `sonnet`. Keep the session model only when the judgment is subtle.
+- The single stage that merges everything: the session model or `fable`.
+- One model and effort for every agent in a fan-out. Note each phase's choice in `meta.phases[].model`.
 
 ## Creating a new skill — home is `skills/` in the skills repo
 
