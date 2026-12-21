@@ -14,7 +14,7 @@ The skills repo is `ChaeHyunIM/skills`, cloned at `~/Desktop/skills`. It holds *
 mkdir -p ~/Desktop/skills/skills/<name>
 ```
 
-Add a row for the new skill to the skill table in the repo's `README.md`. Once it is pushed, install it with `npx skills update -g --discover`.
+Add a row for the new skill to the skill table in the repo's `README.md`. Once it is pushed, install it with `npx skills add ChaeHyunIM/skills -g --skill <name>`. Never run `npx skills update --discover` without skill names: it installs every new skill from every tracked source, including external repos where only some skills were chosen.
 
 Skills under `~/.agents/skills/` and `~/.claude/skills/` are `npx skills` copies, including the user's own: never edit them, edit the repo — the next update overwrites the copies. When the user adds someone else's skill, record its source and chosen skill names in the repo's `external/README.md`. A skill in this repo that reads an external one points at `~/.agents/skills/<name>/SKILL.md`, not a relative path. Skills in this repo that read each other use sibling relative paths (`../agent-loop/CONTRACT.md`); a shared folder that others read needs its own `SKILL.md`, or `npx skills` will not install it.
 
