@@ -4,10 +4,8 @@ Claude Code 보조 파일과 zsh 설정을 한곳에 모은 저장소. 파일은
 홈의 원래 자리로 심링크를 건다. 모델·플러그인·MCP·화면 설정처럼 기기마다 달라지는 개인
 설정은 저장소에 넣지 않는다.
 
-스킬과 에이전트 지침 문서는 여기 없다. [skills](https://github.com/ChaeHyunIM/skills) 저장소로
-떨어져 나갔다. 「스킬·지침」 절을 볼 것.
-
 - 에이전트 도구 — Claude Code 명령·hook
+- 에이전트 전역 지침 — `CLAUDE.md`, `AGENTS.md`, 말투 문서 `SOUL.md`
 - 셸 — zsh(zinit · p10k · mise · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
 
@@ -21,7 +19,11 @@ git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
 ## 구조
 
 ```
+agents/
+  AGENTS.md           Codex·Claude Code 공통 전역 지침
+  SOUL.md             말투·소통 방식. AGENTS.md 가 연결한다
 claude/
+  CLAUDE.md           AGENTS.md 를 불러오는 Claude Code 전역 지침
   commands/           /commit
   hooks/              EnterWorktree 후 .env 링크
 shell/                zshrc, zprofile, gitconfig
@@ -37,26 +39,14 @@ config/
 몇 번을 돌려도 결과가 같다. 목적지에 심링크가 아닌 실파일이 있으면 지우지 않고
 `~/.dotfiles-backup/<타임스탬프>/` 로 옮긴 뒤 링크한다.
 
-스킬과 지침 문서는 대상이 아니다. 그쪽은 저장소가 따로 있고 설치 스크립트를 두지 않는다.
-
 `~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
 
 `~/.claude/settings.json` 과 `~/.codex/config.toml` 은 건드리지 않는다. 두 파일은 각 기기에서
 직접 관리한다.
 
-## 스킬·지침
+## 스킬
 
-**이 저장소에 없다.** [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 로 떼어냈다.
-스킬뿐 아니라 `CLAUDE.md` · `AGENTS.md` · `korean-output` output-style 도 그쪽이다.
-
-가르는 기준은 **읽는 주체**다. 에이전트가 읽고 그대로 행동하는 글은 skills 로 간다.
-런타임이 파싱해 기능을 켜고 끄는 값은 각 기기에서 직접 관리한다.
-
-```bash
-git clone https://github.com/ChaeHyunIM/skills.git ~/skills
-```
-
-링크는 그쪽 README 「설치」 절에 명령으로 적혀 있다. 두 저장소는 서브모듈로 묶지 않는다.
+스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 에 있다. 받는 방법은 그쪽 README.
 
 ## 아키텍처
 
@@ -87,6 +77,6 @@ Codex `config.toml`(머신별), `keybindings.json`(기본값 덤프 — 두면 �
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | 개인 설정 | 각 기기에서 Claude · Codex 모델, 플러그인, MCP 설정 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 스킬·지침 | `git clone .../skills.git ~/skills` 후 그쪽 README 「설치」 절 |
+| 스킬 | `npx skills add ChaeHyunIM/skills -g` — 자세한 건 그쪽 README |
 
 Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.

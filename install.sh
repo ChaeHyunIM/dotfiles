@@ -45,9 +45,13 @@ GITLOCAL
   echo "  ~/.gitconfig.local 을 만들었다 — name/email 을 채울 것"
 fi
 
+echo "==> Codex"
+link agents/AGENTS.md     .codex/AGENTS.md
+
 # ~/.claude 에는 세션 기록·로그 같은 런타임 파일이 함께 살기 때문에
 # 디렉터리째 링크하지 않고 관리 대상만 개별로 건다.
 echo "==> Claude Code"
+link claude/CLAUDE.md     .claude/CLAUDE.md
 link claude/commands      .claude/commands
 link claude/hooks         .claude/hooks
 
@@ -64,5 +68,4 @@ echo "  - mise 설치 후  mise use -g node@24"
 echo "  - pnpm 설치    curl -fsSL https://get.pnpm.io/install.sh | sh -"
 echo "  - claude / codex 로그인"
 echo "  - 개인 설정    각 기기에서 Claude · Codex 모델, 플러그인, MCP 를 설정할 것"
-echo "  - 스킬·지침  별도 저장소다. git clone https://github.com/ChaeHyunIM/skills.git ~/skills"
-echo "               CLAUDE.md · AGENTS.md · output-style 도 그쪽이다 — 그쪽 README"
+echo "  - 스킬       npx skills add ChaeHyunIM/skills -g — 그쪽 README"
