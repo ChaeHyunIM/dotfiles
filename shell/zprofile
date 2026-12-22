@@ -4,3 +4,7 @@ eval "$(/opt/homebrew/bin/mise activate zsh --shims)"
 
 # Added by swiftly
 [ -f "$HOME/.swiftly/env.sh" ] && . "$HOME/.swiftly/env.sh"
+
+
+# Added by Antigravity CLI installer
+export PATH="$HOME/.local/bin:$PATH"
