@@ -35,6 +35,7 @@ npx skills update -g          # 받은 스킬 전부 갱신
 | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | modern-web-guidance |
 | [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | chrome-devtools-cli, debug-optimize-lcp. CLI가 먼저 있어야 한다: `npm i -g chrome-devtools-mcp@latest`. 스킬을 갱신할 때 CLI도 같이 올린다 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | handoff |
+| [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | 전부 (`-a codex --skill '*'`). Codex만 쓴다. Claude는 claude.ai Figma 커넥터가 같은 스킬을 주므로 `~/.claude/settings.json`의 `skillOverrides`에서 로컬 사본을 `off`로 둔다 |
 | [humanlayer/skills](https://github.com/humanlayer/skills) | show-me, narrow-react-prop-types |
 
 ### cursor/plugins의 검증 스킬

@@ -34,9 +34,12 @@ README, 스킬·규칙 문서, 설계 문서처럼 다른 사람이 읽을 문�
 
 - 새 프로젝트에 lint를 붙일 때는 [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config)를 권장한다. 설치 방법은 그 README를 따른다.
 
+## 코드 주석
+
+- 프로젝트 지침에 주석 규칙이 없으면 주석을 쓰지 않는다. 의도는 이름과 구조로 드러낸다.
+
 ## Git 커밋
 
-- 코드에 주석을 절대 작성하지 않는다. 의도는 이름과 구조로 드러낸다.
 - Codex가 커밋을 만들 때 커밋 메시지 끝에 `Co-Authored-By: Codex <codex@openai.com>` trailer를 추가한다.
 
 ## Rex에서 실행 중인 에이전트가 브라우저 사용을 요청받았을 때

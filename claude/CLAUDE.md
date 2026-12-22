@@ -1,5 +1,14 @@
 @../agents/AGENTS.md
 
+## How much to check
+
+- Run the tests for what you changed once, and the full suite once at the end.
+- Don't benchmark, compare old and new, or re-run passing tests unless I ask or the project's verification skill requires it.
+- For a bug that's hard to reproduce, or a risky change (migration, DB write, billing), check as much as you need to.
+- Do what I asked. List other work worth doing at the end and leave it alone.
+- Judge other agents' findings on their evidence. Their objection is not a reason to stop, and their approval is not mine.
+- On long work, give a short update when you start a major part, change the plan, or launch something slow.
+
 ## Workflow model
 
 In Workflow scripts, pick `model` per stage. Leave `effort` at the session default except `low` for mechanical stages.
@@ -12,13 +21,6 @@ In Workflow scripts, pick `model` per stage. Leave `effort` at the session defau
 The user's own skills live in `ChaeHyunIM/skills`, cloned at `~/Desktop/skills`. Create or edit them there and follow that repo's `AGENTS.md` — even when `/skill-creator` says to write into `~/.claude/skills/` or `~/.agents/skills/`.
 
 Skills under `~/.agents/skills/` and `~/.claude/skills/` are `npx skills` copies, including the user's own: never edit them. Once a new skill is pushed, install it with `npx skills add ChaeHyunIM/skills -g --skill <name>`. Never run `npx skills update --discover` without skill names: it installs every new skill from every tracked source, including external repos where only some skills were chosen.
-
-Two pitfalls when reading installed skills:
-
-- **`agents/openai.yaml` says nothing about Claude.** It is the portable-skill manifest other runtimes read (`interface`, `policy.allow_implicit_invocation`). Claude Code reads only `disable-model-invocation` in the SKILL.md frontmatter, so one folder can carry different policies per runtime. Never conclude "this is blocked in Claude" from that file.
-- **Same name ≠ same skill.** A skill in `~/.agents/skills/` can share its name with an unrelated one elsewhere. Open both before calling one an outdated copy.
-
-Also note `find ~/.claude/skills -maxdepth 2` does not follow symlinks — use `-L` or `readlink -f` first.
 
 ## Never print secrets
 
@@ -35,4 +37,4 @@ For anything that costs money (Cloudflare Images transformations, paid API calls
 
 When an extra target appears, keep the order: (1) confirm from the code that a real consumer exists, (2) compute the cost, (3) report and get approval — then bake. "Completeness" and "while we're at it" are not reasons. Report the remainder as a list instead.
 
-Why this is a hard rule: Images bills per unique transformation at request time, and deleting the output refunds nothing. A format no client requests is pure spend — the web `<picture>` serves `<source type="image/avif">` with a webp `<img>` fallback, so avif-capable browsers never request webp.
+Why this is a hard rule: some services bill per request, and deleting the output refunds nothing.
