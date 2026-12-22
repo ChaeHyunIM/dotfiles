@@ -7,10 +7,10 @@ zsh, git, Neovim, Ghostty와 코딩 에이전트 설정입니다. 필요한 것�
 사용하는 코딩 에이전트에 붙여넣습니다.
 
 ```text
-https://raw.githubusercontent.com/ChaeHyunIM/dotfiles/main/SETUP.md 를 읽고 이 컴퓨터에 맞게 설치해줘.
+https://raw.githubusercontent.com/ChaeHyunIM/dotfiles/main/SETUP.md 를 읽고 이 머신에 맞게 설치해줘.
 ```
 
-`git`만 있으면 됩니다. 다른 도구는 고른 항목에 필요할 때 그 컴퓨터의 패키지 매니저로 설치합니다.
+`git`만 있으면 됩니다. 다른 도구는 고른 항목에 필요할 때 그 머신의 패키지 매니저로 설치합니다.
 에이전트가 현재 설정을 확인하고, 설치할 항목을 질문한 뒤, 승인받은 계획대로 설치합니다.
 기존 파일은 `~/.dotfiles-backup/<시각>/`에 백업합니다.
 
@@ -46,7 +46,7 @@ agents/
 
 ## 설계
 
-**셸과 git의 홈 파일은 심링크하지 않습니다.** `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`는 그 컴퓨터의 실제 파일이고, 저장소의 공통 설정을 불러옵니다.
+**셸과 git의 홈 파일은 심링크하지 않습니다.** `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`는 그 머신의 실제 파일이고, 저장소의 공통 설정을 불러옵니다.
 설치 프로그램이 홈 파일에 경로를 추가해도 저장소는 바뀌지 않습니다.
 
 ```zsh
@@ -55,7 +55,7 @@ source "<clone 위치>/shell/zshrc"
 # <<< dotfiles <<<
 ```
 
-**공통 설정에는 컴퓨터마다 다른 경로를 기록하지 않습니다.** 패키지 매니저는 운영체제에 맞는 것을 사용하고, 없는 도구의 설정은 건너뜁니다.
+**공통 설정에는 머신마다 다른 경로를 기록하지 않습니다.** 패키지 매니저는 운영체제에 맞는 것을 사용하고, 없는 도구의 설정은 건너뜁니다.
 
 **`~/.claude`는 통째로 링크하지 않습니다.** 세션 기록·로그·인증 정보가 같은 디렉터리에 있으므로 필요한 파일만 링크합니다.
 
@@ -63,5 +63,5 @@ source "<clone 위치>/shell/zshrc"
 
 - 런타임 기록: `history.jsonl`, `sessions/`, `projects/`, `daemon.log`
 - 인증 정보: `.credentials.json`, `auth.json`
-- 컴퓨터별 설정: Claude `settings.json`·`settings.local.json`, Codex `config.toml`, git 이름과 이메일
+- 머신별 설정: Claude `settings.json`·`settings.local.json`, Codex `config.toml`, git 이름과 이메일
 - 기본값을 옮긴 파일: `keybindings.json`. 두면 이후 기본값 변경이 반영되지 않습니다.
