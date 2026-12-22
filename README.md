@@ -22,6 +22,7 @@ git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
 agents/
   AGENTS.md           Codex·Claude Code 공통 전역 지침
   SOUL.md             말투·소통 방식. AGENTS.md 가 연결한다
+  external-skills.md  외부 스킬의 출처·고른 스킬·설치 명령
 claude/
   CLAUDE.md           AGENTS.md 를 불러오는 Claude Code 전역 지침
   commands/           /commit
@@ -46,7 +47,9 @@ config/
 
 ## 스킬
 
-스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 에 있다. 받는 방법은 그쪽 README.
+직접 만든 스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 에 있다. 받는 방법은 그쪽 README.
+
+다른 사람이 만든 스킬은 [agents/external-skills.md](agents/external-skills.md) 의 목록대로 받는다.
 
 ## 아키텍처
 
@@ -77,6 +80,7 @@ Codex `config.toml`(머신별), `keybindings.json`(기본값 덤프 — 두면 �
 | 로그인 | `claude`, `codex` 각각 실행 후 인증 |
 | 개인 설정 | 각 기기에서 Claude · Codex 모델, 플러그인, MCP 설정 |
 | git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 스킬 | `npx skills add ChaeHyunIM/skills -g` — 자세한 건 그쪽 README |
+| 직접 만든 스킬 | `npx skills add ChaeHyunIM/skills -g` — 자세한 건 그쪽 README |
+| 외부 스킬 | 에이전트에게 "agents/external-skills.md대로 설치해줘" |
 
 Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.
