@@ -4,7 +4,7 @@ Claude Code 보조 파일과 zsh 설정을 한곳에 모은 저장소. 파일은
 홈의 원래 자리로 심링크를 건다. 모델·플러그인·MCP·화면 설정처럼 기기마다 달라지는 개인
 설정은 저장소에 넣지 않는다.
 
-- 에이전트 도구 — Claude Code 명령·hook
+- 에이전트 도구 — Claude Code hook
 - 에이전트 전역 지침 — `CLAUDE.md`, `AGENTS.md`, 말투 문서 `SOUL.md`
 - 셸 — zsh(zinit · p10k · mise · fzf · zoxide), git, ghostty
 - 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
@@ -25,7 +25,6 @@ agents/
   external-skills.md  외부 스킬의 출처·고른 스킬·설치 명령
 claude/
   CLAUDE.md           AGENTS.md 를 불러오는 Claude Code 전역 지침
-  commands/           /commit
   hooks/              EnterWorktree 후 .env 링크
 shell/                zshrc, zprofile, gitconfig
 config/
@@ -54,7 +53,7 @@ config/
 ## 아키텍처
 
 **`~/.claude` 는 통째로 링크하지 않는다.** 세션 기록·로그·크리덴셜이 같은 디렉터리에
-산다. 명령·hook 같은 관리 대상만 파일 단위로 건다.
+산다. hook 같은 관리 대상만 파일 단위로 건다.
 
 **런타임 개인 설정은 저장소 밖에 둔다.** `~/.claude/settings.json` 과
 `~/.codex/config.toml` 에는 모델·플러그인·MCP·화면 설정과 앱이 쓰는 머신 상태가 함께

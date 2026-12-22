@@ -52,7 +52,6 @@ link agents/AGENTS.md     .codex/AGENTS.md
 # 디렉터리째 링크하지 않고 관리 대상만 개별로 건다.
 echo "==> Claude Code"
 link claude/CLAUDE.md     .claude/CLAUDE.md
-link claude/commands      .claude/commands
 link claude/hooks         .claude/hooks
 
 chmod +x "$DOTFILES/claude/hooks"/*.sh 2>/dev/null || true
