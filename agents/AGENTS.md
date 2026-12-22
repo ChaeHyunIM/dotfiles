@@ -22,6 +22,10 @@ README, 스킬·규칙 문서, 설계 문서처럼 다른 사람이 읽을 문�
 - 경어체(~합니다)로 쓴다.
 - 뜻이 넓은 고유어 동사는 뜻이 좁은 한자어 동사로 쓴다(적는다 → 기록합니다·기재합니다, 읽는다 → 참조합니다, 넣지 않는다 → 포함하지 않습니다).
 
+## 워크로그
+
+워크로그는 `~/Desktop/worklog`에 저장한다.
+
 ## pstack 검증 스킬
 
 `create-verification-skill` · `maintain-verification-skill`에 적힌 `.cursor/skills/`는 `.agents/skills/`로 바꿔 읽는다.
