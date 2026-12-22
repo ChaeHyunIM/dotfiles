@@ -6,7 +6,8 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 
-eval "$(/opt/homebrew/bin/mise activate zsh)"
+command -v brew >/dev/null 2>&1 || source "${${(%):-%x}:A:h}/brew.zsh"
+if command -v mise >/dev/null 2>&1; then eval "$(mise activate zsh)"; fi
 
 # Set the directory we want to store zinit and plugins
 ZINIT_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}/zinit/zinit.git"
@@ -73,21 +74,23 @@ zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
 
 # Aliases
 alias ls='ls --color'
-alias vim='nvim'
+if command -v nvim >/dev/null 2>&1; then alias vim='nvim'; fi
 alias c='clear'
 alias cc='claude'
 
 # Shell integrations
-eval "$(fzf --zsh)"
-[[ $- == *i* ]] && eval "$(zoxide init --cmd cd zsh)"
+if command -v fzf >/dev/null 2>&1; then eval "$(fzf --zsh)"; fi
+[[ $- == *i* ]] && command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init --cmd cd zsh)"
 [[ $- == *i* ]] && zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
 
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
+if [ -d "$HOME/.bun" ]; then
+  export BUN_INSTALL="$HOME/.bun"
+  export PATH="$BUN_INSTALL/bin:$PATH"
+fi
 
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
@@ -98,21 +101,27 @@ if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloa
 if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
 
 # pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
+if [ -d "$HOME/Library/pnpm" ]; then
+  export PNPM_HOME="$HOME/Library/pnpm"
+  case ":$PATH:" in
+    *":$PNPM_HOME/bin:"*) ;;
+    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+  esac
+fi
 # pnpm end
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/platform-tools
+if [ -d "$HOME/Library/Android/sdk" ]; then
+  export ANDROID_HOME="$HOME/Library/Android/sdk"
+  export PATH="$PATH:$ANDROID_HOME/platform-tools"
+fi
 
 # macOS 기본 maxfiles(256)는 nvim+LSP+treesitter+fff 워처에 부족 → 10240으로 상향:
 ulimit -n 10240
 
-alias lg='lazygit'
+if command -v lazygit >/dev/null 2>&1; then alias lg='lazygit'; fi
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
 # druk
-export PATH=$HOME/.druk/bin:$PATH
+[ -d "$HOME/.druk/bin" ] && export PATH="$HOME/.druk/bin:$PATH"
+
+true

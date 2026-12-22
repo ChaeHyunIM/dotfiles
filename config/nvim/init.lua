@@ -30,7 +30,7 @@ vim.g.maplocalleader = ' '
 ------------------------------------------------------------------------------
 if vim.fn.executable('tree-sitter') == 0 then
   vim.notify(
-    'tree-sitter CLI not found. Install with: brew install tree-sitter-cli',
+    'tree-sitter CLI not found. Install tree-sitter-cli with your package manager.',
     vim.log.levels.WARN
   )
 end

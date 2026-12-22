@@ -27,5 +27,6 @@ if [[ -z "$path" || ! -d "$path" ]]; then
   exit 0
 fi
 
-(cd "$path" && /Users/imchaehyun/.local/bin/link-worktree-env) >&2 || true
+hook_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+(cd "$path" && "$hook_dir/link-worktree-env") >&2 || true
 exit 0

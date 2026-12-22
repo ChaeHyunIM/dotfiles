@@ -1,85 +1,67 @@
 # dotfiles
 
-Claude Code 보조 파일과 zsh 설정을 한곳에 모은 저장소. 파일은 여기 살고, `install.sh` 가
-홈의 원래 자리로 심링크를 건다. 모델·플러그인·MCP·화면 설정처럼 기기마다 달라지는 개인
-설정은 저장소에 넣지 않는다.
+zsh, git, Neovim, Ghostty와 코딩 에이전트 설정입니다. 필요한 것만 골라 설치할 수 있습니다.
 
-- 에이전트 도구 — Claude Code hook
-- 에이전트 전역 지침 — `CLAUDE.md`, `AGENTS.md`, 말투 문서 `SOUL.md`
-- 셸 — zsh(zinit · p10k · mise · fzf · zoxide), git, ghostty
-- 에디터 — Neovim 단일파일 설정(init.lua) + mac_classic 테마
+## 에이전트로 설치
 
-## 빠른 시작
+사용하는 코딩 에이전트에 붙여넣습니다.
 
-```bash
-git clone https://github.com/ChaeHyunIM/dotfiles.git ~/dotfiles
-~/dotfiles/install.sh
+```text
+https://raw.githubusercontent.com/ChaeHyunIM/dotfiles/main/SETUP.md 를 읽고 이 컴퓨터에 맞게 설치해줘.
 ```
+
+`git`만 있으면 됩니다. 다른 도구는 고른 항목에 필요할 때 그 컴퓨터의 패키지 매니저로 설치합니다.
+에이전트가 현재 설정을 확인하고, 설치할 항목을 질문한 뒤, 승인받은 계획대로 설치합니다.
+기존 파일은 `~/.dotfiles-backup/<시각>/`에 백업합니다.
+
+| 묶음 | 내용 | 기본 설치 |
+|---|---|---|
+| `shell` | zsh(zinit · p10k · mise · fzf · zoxide) | 예 |
+| `git` | git 공통 설정 | 예 |
+| `nvim` | Neovim 단일 파일 설정과 mac_classic 테마 | 예 |
+| `ghostty` | 터미널 설정 | 예 |
+| `hooks` | Claude Code가 worktree를 만들면 `.env` 파일을 링크하는 hook | 아니요 |
+| `agents` | 저장소 주인의 전역 지침과 말투 문서 | 아니요 |
+| 외부 스킬 | [agents/external-skills.md](agents/external-skills.md)의 목록 | 아니요 |
+
+절차는 [SETUP.md](SETUP.md)에 있습니다. 에이전트 없이 설치할 때도 같은 문서를 따릅니다.
+직접 만든 스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills)에서 따로 설치합니다.
 
 ## 구조
 
 ```
+SETUP.md              에이전트가 따르는 설치 절차
+shell/                zshrc, zprofile, brew.zsh, gitconfig
+config/
+  ghostty/config      터미널 설정
+  nvim/               init.lua, colors/mac_classic.lua
+claude/
+  CLAUDE.md           AGENTS.md를 불러오는 Claude Code 전역 지침
+  hooks/              worktree에 .env 파일을 링크하는 hook
 agents/
   AGENTS.md           Codex·Claude Code 공통 전역 지침
-  SOUL.md             말투·소통 방식. AGENTS.md 가 연결한다
+  SOUL.md             말투·소통 방식. AGENTS.md가 연결합니다
   external-skills.md  외부 스킬의 출처·고른 스킬·설치 명령
-claude/
-  CLAUDE.md           AGENTS.md 를 불러오는 Claude Code 전역 지침
-  hooks/              EnterWorktree 후 .env 링크
-shell/                zshrc, zprofile, gitconfig
-config/
-  ghostty/config      터미널 설정 — macOS 는 ~/Library/Application Support/ 아래를 읽는다
-  nvim/               init.lua, colors/mac_classic.lua
 ```
 
-## install.sh
+## 설계
 
-심링크를 거는 게 전부다. 의존성이 없어서 새 맥에서 바로 돈다.
+**셸과 git의 홈 파일은 심링크하지 않습니다.** `~/.zshrc`, `~/.zprofile`, `~/.gitconfig`는 그 컴퓨터의 실제 파일이고, 저장소의 공통 설정을 불러옵니다.
+설치 프로그램이 홈 파일에 경로를 추가해도 저장소는 바뀌지 않습니다.
 
-몇 번을 돌려도 결과가 같다. 목적지에 심링크가 아닌 실파일이 있으면 지우지 않고
-`~/.dotfiles-backup/<타임스탬프>/` 로 옮긴 뒤 링크한다.
+```zsh
+# >>> dotfiles >>>
+source "<clone 위치>/shell/zshrc"
+# <<< dotfiles <<<
+```
 
-`~/.gitconfig.local` 이 없으면 자리만 만들어 둔다. 값은 직접 채운다.
+**공통 설정에는 컴퓨터마다 다른 경로를 기록하지 않습니다.** 패키지 매니저는 운영체제에 맞는 것을 사용하고, 없는 도구의 설정은 건너뜁니다.
 
-`~/.claude/settings.json` 과 `~/.codex/config.toml` 은 건드리지 않는다. 두 파일은 각 기기에서
-직접 관리한다.
+**`~/.claude`는 통째로 링크하지 않습니다.** 세션 기록·로그·인증 정보가 같은 디렉터리에 있으므로 필요한 파일만 링크합니다.
 
-## 스킬
+**다음은 저장소에 포함하지 않습니다.**
 
-직접 만든 스킬은 [ChaeHyunIM/skills](https://github.com/ChaeHyunIM/skills) 에 있다. 받는 방법은 그쪽 README.
-
-다른 사람이 만든 스킬은 [agents/external-skills.md](agents/external-skills.md) 의 목록대로 받는다.
-
-## 아키텍처
-
-**`~/.claude` 는 통째로 링크하지 않는다.** 세션 기록·로그·크리덴셜이 같은 디렉터리에
-산다. hook 같은 관리 대상만 파일 단위로 건다.
-
-**런타임 개인 설정은 저장소 밖에 둔다.** `~/.claude/settings.json` 과
-`~/.codex/config.toml` 에는 모델·플러그인·MCP·화면 설정과 앱이 쓰는 머신 상태가 함께
-들어간다. 두 파일은 기기마다 직접 설정한다.
-
-**git 신원은 저장소 밖에 둔다.** `shell/gitconfig` 가 `[include]` 로 `~/.gitconfig.local` 을
-부른다. 기본값은 개인 계정, 회사 저장소는 저장소별로 덮어쓴다.
-
-**안 넣는 것** — `history.jsonl` · `sessions/` · `projects/` · `daemon.log`(런타임 기록),
-`.credentials.json` · `auth.json`(인증), `settings.local.json` · Claude `settings.json` ·
-Codex `config.toml`(머신별), `keybindings.json`(기본값 덤프 — 두면 이후 기본값 변경이
-안 따라온다).
-
-## 환경 설정
-
-`install.sh` 가 못 하는 것들.
-
-| 항목 | 명령 |
-|---|---|
-| mise | `brew install mise` |
-| Node | `mise use -g node@24` 후 `mise settings add idiomatic_version_file_enable_tools node`(`.nvmrc` 읽기) |
-| pnpm | `curl -fsSL https://get.pnpm.io/install.sh \| sh -` |
-| 로그인 | `claude`, `codex` 각각 실행 후 인증 |
-| 개인 설정 | 각 기기에서 Claude · Codex 모델, 플러그인, MCP 설정 |
-| git 신원 | `~/.gitconfig.local` 의 `name` · `email` |
-| 직접 만든 스킬 | `npx skills add ChaeHyunIM/skills -g` — 자세한 건 그쪽 README |
-| 외부 스킬 | 에이전트에게 "agents/external-skills.md대로 설치해줘" |
-
-Homebrew 패키지는 관리하지 않는다. 필요한 걸 그때그때 깐다.
+- 런타임 기록: `history.jsonl`, `sessions/`, `projects/`, `daemon.log`
+- 인증 정보: `.credentials.json`, `auth.json`
+- 컴퓨터별 설정: Claude `settings.json`·`settings.local.json`, Codex `config.toml`, git 이름과 이메일
+- 기본값을 옮긴 파일: `keybindings.json`. 두면 이후 기본값 변경이 반영되지 않습니다.
