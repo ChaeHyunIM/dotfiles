@@ -30,6 +30,11 @@ README, 스킬·규칙 문서, 설계 문서처럼 다른 사람이 읽을 문�
 
 `create-verification-skill` · `maintain-verification-skill`에 적힌 `.cursor/skills/`는 `.agents/skills/`로 바꿔 읽는다.
 
+## Executor
+
+- 외부 서비스를 다루기 전에 Executor MCP에 그 서비스의 앱이 있는지 확인하고, 있으면 그 앱의 도구를 쓴다.
+- 도구를 쓰기 전에 그 앱의 스킬 중 설명이 작업과 맞는 것만 읽는다. 스킬 목록에 보이지 않으면 Executor의 `skills` 도구로 찾는다.
+
 ## JS/TS lint 설정
 
 - 새 프로젝트에 lint를 붙일 때는 [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config)를 권장한다. 설치 방법은 그 README를 따른다.
