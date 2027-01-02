@@ -27,7 +27,7 @@ npx skills update -g          # 받은 스킬 전부 갱신
 
 | 출처 | 고른 스킬 |
 |---|---|
-| [emilkowalski/skill](https://github.com/emilkowalski/skill) | 전부 (`--skill '*'`) |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | 전부 (`--skill '*'`) |
 | [planetscale/database-skills](https://github.com/planetscale/database-skills) | postgres |
 | [mobbin/skills](https://github.com/mobbin/skills) | 전부. 공식 README대로 `npx skills add mobbin/skills -g -y`. MCP는 Claude가 claude.ai 커넥터, Codex가 `codex mcp add`로 붙인다 |
 | [cursor/plugins](https://github.com/cursor/plugins) | create-verification-skill, maintain-verification-skill, create-formal-verification-skill, maintain-formal-verification-skill, statechart, in-your-own-words. 받는 방법은 아래 절 |
