@@ -36,6 +36,10 @@ README, 스킬·규칙 문서, 설계 문서처럼 다른 사람이 읽을 문�
 - 도구를 쓰기 전에 그 앱의 스킬 중 설명이 작업과 맞는 것만 읽는다. 스킬 목록에 보이지 않으면 Executor의 `skills` 도구로 찾는다.
 - Executor가 승인을 요청하면 대상과 바뀌는 내용을 보여 주고, 실행할지 취소할지 선택지로 묻는다. 선택지를 띄우는 도구가 없으면 글로 묻는다.
 
+## 애니메이션 스킬
+
+- React Native·Expo 애니메이션에는 `emil-animate-expo`를 쓴다. 다른 스킬이 `expo-animation`을 쓰라고 해도 `emil-animate-expo`를 대신 읽는다.
+
 ## JS/TS lint 설정
 
 - 새 프로젝트에 lint를 붙일 때는 [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config)를 권장한다. 설치 방법은 그 README를 따른다.
